@@ -1,0 +1,15 @@
+---
+import { Repo } from "@/db/repo";
+
+const { id } = Astro.params;
+const repo = new Repo(Astro.locals.runtime.env.DB);
+
+const magazine = await repo.getMagazine(Number(id));
+if (!magazine) {
+  Astro.response.status = 404;
+  Astro.response.statusText = "Magazine not found";
+  return Astro.rewrite("/404");
+}
+
+return Astro.redirect(`${id}/${magazine.slug}`);
+---

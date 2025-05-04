@@ -1,0 +1,15 @@
+---
+import { Repo } from "@/db/repo";
+
+const { id } = Astro.params;
+const repo = new Repo(Astro.locals.runtime.env.DB);
+
+const mangaka = await repo.getMangaka(Number(id));
+if (!mangaka) {
+  Astro.response.status = 404;
+  Astro.response.statusText = "Mangaka not found";
+  return Astro.rewrite("/404");
+}
+
+return Astro.redirect(`${id}/${mangaka.slug}`);
+---

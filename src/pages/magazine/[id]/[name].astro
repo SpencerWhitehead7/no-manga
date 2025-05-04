@@ -1,21 +1,17 @@
 ---
-import { BuildTimeRepo } from "@/db/repo";
+import { Repo } from "@/db/repo";
 
 import Layout from "src/layouts/Layout.astro";
 
-export const getStaticPaths = () => {
-  const repo = new BuildTimeRepo(import.meta.env.PUBLIC_DB_PATH);
-
-  return Promise.all(
-    repo.getAllMagazines().map(async (magazine) => ({
-      params: { id: magazine.id, name: magazine.slug },
-      props: { magazine: await repo.getFullMagazine(magazine) },
-    }))
-  );
-};
-
 const { id } = Astro.params;
-const { magazine } = Astro.props;
+const repo = new Repo(Astro.locals.runtime.env.DB);
+
+const magazine = await repo.getFullMagazine(Number(id));
+if (!magazine) {
+  Astro.response.status = 404;
+  Astro.response.statusText = "Magazine not found";
+  return Astro.rewrite("/404");
+}
 ---
 
 <Layout title={magazine.name}>
