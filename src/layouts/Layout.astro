@@ -3,7 +3,7 @@ import { ClientRouter } from "astro:transitions";
 import { ROUTE } from "src/consts";
 
 interface Props {
-  title: string | undefined;
+  title?: string;
 }
 
 const { title } = Astro.props;
@@ -73,6 +73,7 @@ const fullTitle = title ? `no-manga - ${title}` : "no-manga";
     box-sizing: border-box;
     padding: 0;
     margin: 0;
+    scrollbar-color: var(--color-highlight) var(--color-bg);
   }
 
   input,
@@ -188,6 +189,7 @@ const fullTitle = title ? `no-manga - ${title}` : "no-manga";
 
     @media (min-width: 1080px) {
       left: 0 !important;
+      padding-top: var(--m);
     }
   }
 
@@ -207,15 +209,14 @@ const fullTitle = title ? `no-manga - ${title}` : "no-manga";
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    height: 100vh;
     max-height: 100vh;
     padding: var(--s);
-    padding-top: calc(var(--l) + var(--s));
+    padding-top: calc(var(--l) + var(--s) + var(--xs));
     transition-duration: 0.2s;
 
     @media (min-width: 1080px) {
       padding: var(--m);
-      padding-left: calc(128px + var(--m));
+      margin-left: 128px;
     }
   }
 </style>

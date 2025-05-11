@@ -8,7 +8,7 @@ const repo = new Repo(Astro.locals.runtime.env.DB);
 const chapterList = await repo.getAllChapters();
 ---
 
-<Layout title={undefined}>
+<Layout>
   <h1>Homepage</h1>
   <ul>
     {chapterList.map((chapter) => <li>{JSON.stringify(chapter)}</li>)}

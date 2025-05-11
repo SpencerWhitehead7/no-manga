@@ -57,26 +57,26 @@ const { nextLink, nextSrc } = getNextPageInfo(
 
 <Layout title={title}>
   <div id="page-container" class="page-container">
-    <img id="page-image" src={src} alt={title} class="page-image" />
-  </div>
+    <img id="page-image" src={src} alt={title} />
 
-  <div id="links-container" class="links-container">
-    <a
-      id="link-next"
-      href={nextLink}
-      class="link link--next"
-      data-astro-prefetch="none"></a>
-    <a
-      id="link-prev"
-      href={prevLink}
-      class="link link--prev"
-      data-astro-prefetch="none"></a>
+    <div id="links-overlay" class="links-overlay">
+      <a
+        id="link-next"
+        href={nextLink}
+        class="link link--next"
+        data-astro-prefetch="none"></a>
+      <a
+        id="link-prev"
+        href={prevLink}
+        class="link link--prev"
+        data-astro-prefetch="none"></a>
+    </div>
   </div>
 
   <div id="paginationInfo" data-manga={JSON.stringify(manga)}>
-    {nextLink && <link rel="prefetch" id="nextLink" href={nextLink} />}
+    <link rel="prefetch" id="nextLink" href={nextLink} />
     {nextSrc && <link rel="prefetch" id="nextSrc" href={nextSrc} />}
-    {prevLink && <link rel="prefetch" id="prevLink" href={prevLink} />}
+    <link rel="prefetch" id="prevLink" href={prevLink} />
     {prevSrc && <link rel="prefetch" id="prevSrc" href={prevSrc} />}
   </div>
 </Layout>
@@ -99,11 +99,10 @@ const { nextLink, nextSrc } = getNextPageInfo(
   const { manga: mangaRaw } =
     document.getElementById("paginationInfo")?.dataset ?? {};
   const manga = JSON.parse(mangaRaw ?? "{}") as FullManga;
-  // unfortunately, with astro viewTransitions enabled, there's no convenient way
-  // to add and remove document level key listeners based on navigation
-  // so instead you can just noop them on other routes
-  const IS_ON_READER_ROUTE_REGEX = /\/manga\/(\d+)\/.*\/read\?.*/;
-  console.log(manga);
+  const originalImg = document.querySelector("#page-container > img")!;
+  const imgAstroAttrs = [...originalImg.attributes].filter((a) =>
+    a.name.startsWith("data-astro-"),
+  );
 
   const navigateNext = () => {
     document.getElementById("page-image")?.remove();
@@ -169,8 +168,10 @@ const { nextLink, nextSrc } = getNextPageInfo(
     img.id = "page-image";
     img.src = ROUTE.MANGA_READ_SRC(manga, chapterNum, pageNum);
     img.alt = getTitle(manga, chapterNum, pageNum);
-    img.className = "page-image";
-    document.getElementById("page-container")?.appendChild(img);
+    imgAstroAttrs.forEach((a) => {
+      img.setAttribute(a.name, a.value);
+    });
+    document.getElementById("page-container")?.prepend(img);
 
     img.onload = () => {
       const { nextSrc } = getNextPageInfo(
@@ -210,15 +211,7 @@ const { nextLink, nextSrc } = getNextPageInfo(
     return btn;
   };
 
-  const linksContainer = document.getElementById("links-container");
-  document.getElementById("link-next")?.remove();
-  linksContainer?.appendChild(createNavBtn(40, navigateNext));
-  document.getElementById("link-prev")?.remove();
-  linksContainer?.appendChild(createNavBtn(60, navigatePrev));
-
-  document.addEventListener("keydown", (e) => {
-    if (!IS_ON_READER_ROUTE_REGEX.test(document.URL)) return;
-
+  const onKeyDown = (e: KeyboardEvent) => {
     switch (e.code) {
       case "ArrowLeft": {
         navigateNext();
@@ -229,49 +222,71 @@ const { nextLink, nextSrc } = getNextPageInfo(
         return;
       }
     }
-  });
+  };
 
-  document.addEventListener("keyup", (e) => {
-    if (!IS_ON_READER_ROUTE_REGEX.test(document.URL)) return;
-
+  const onKeyUp = (e: KeyboardEvent) => {
     switch (e.code) {
       case "ArrowLeft":
       case "ArrowRight":
         hasNavigated();
         return;
     }
+  };
+
+  document.addEventListener("astro:page-load", () => {
+    const linksContainer = document.getElementById("links-overlay");
+
+    if (linksContainer) {
+      document.getElementById("link-next")?.remove();
+      linksContainer?.appendChild(createNavBtn(52, navigateNext));
+      document.getElementById("link-prev")?.remove();
+      linksContainer?.appendChild(createNavBtn(48, navigatePrev));
+
+      document.addEventListener("keydown", onKeyDown);
+      document.addEventListener("keyup", onKeyUp);
+    } else {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("keyup", onKeyUp);
+    }
   });
 </script>
 
 <style lang="scss">
   .page-container {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100%;
+    min-height: 100vh;
+    max-height: 100vh;
+
+    & > img {
+      object-fit: contain;
+      max-width: 100%;
+      // so you can see a tiny bit of gutter and know there isn't more page offscreen
+      max-height: calc(100vh - var(--m));
+      width: auto;
+      height: auto;
+    }
   }
 
-  .links-container {
-    display: flex;
-    min-height: 100%;
-    position: relative;
-    top: -100%;
+  .links-overlay {
+    position: absolute;
+    inset: 0;
     z-index: 1;
-  }
-
-  .page-image {
-    object-fit: contain;
+    white-space: nowrap; // makes the no js <a />s lay out next to each other
   }
 
   .link {
+    display: inline-block;
     height: 100%;
 
     &--next {
-      width: 60%;
+      width: 52%;
     }
 
     &--prev {
-      width: 40%;
+      width: 48%;
     }
   }
 </style>
