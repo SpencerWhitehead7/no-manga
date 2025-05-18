@@ -1,0 +1,87 @@
+---
+interface Link extends Partial<HTMLAnchorElement> {
+  active?: boolean;
+  text: string;
+}
+interface Props {
+  links: Link[];
+}
+
+const { links } = Astro.props;
+---
+
+<div class="dropdown">
+  <button class="dropdown-button">
+    <slot />
+  </button>
+  <div class="dropdown-content">
+    {
+      links.map((l) => (
+        <a href={l.href} class:list={["link", { "link--active": l.active }]}>
+          {l.text}
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<style lang="scss">
+  .dropdown {
+    overflow: hidden;
+
+    &:hover .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .dropdown-button {
+    min-width: calc(var(--xl) * 2);
+    max-width: calc(var(--xl) * 2);
+    border: 1px solid var(--color-highlight);
+    padding: var(--s) var(--m);
+    background-color: inherit;
+    color: var(--color-highlight);
+    text-wrap: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+    transition: 0.2s;
+
+    &:hover {
+      color: var(--color-bg);
+      background-color: var(--color-highlight);
+    }
+  }
+
+  .dropdown-content {
+    position: absolute;
+    min-width: calc(var(--xl) * 2);
+    max-width: calc(var(--xl) * 2);
+    max-height: 80vh;
+    overflow-y: scroll;
+    border: 1px solid var(--color-highlight);
+    z-index: 2;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+  }
+
+  .link {
+    background-color: var(--color-bg);
+    padding: var(--s) var(--m);
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    transition: 0.2s;
+
+    &--active {
+      color: var(--color-bg);
+      background-color: var(--color-highlight);
+    }
+
+    &:hover {
+      color: var(--color-bg);
+      background-color: var(--color-highlight);
+    }
+  }
+</style>

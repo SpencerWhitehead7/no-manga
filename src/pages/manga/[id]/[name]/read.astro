@@ -2,6 +2,7 @@
 import { Repo } from "@/db/repo";
 
 import { ROUTE } from "src/consts";
+import NavDropdown from "src/comps/navDropdown.astro";
 import Layout from "src/layouts/Layout.astro";
 import { getNextPageInfo, getPrevPageInfo, getTitle } from "src/readPage";
 import { getItemAndAdjacents } from "src/utils";
@@ -56,6 +57,30 @@ const { nextLink, nextSrc } = getNextPageInfo(
 ---
 
 <Layout title={title}>
+  <div class="nav-container">
+    <h1>
+      {manga.name}
+    </h1>
+    <NavDropdown
+      links={manga.chapters.map((c) => ({
+        active: c.chapterNum === chapterNum,
+        href: ROUTE.MANGA_READ(manga, c.chapterNum),
+        text: `Chapter ${c.chapterNum}`,
+      }))}
+    >
+      Chapter {chapter.chapterNum}
+    </NavDropdown>
+    <NavDropdown
+      links={new Array(chapter.pageCount).fill(1).map((one, i) => ({
+        active: i + one === pageNum,
+        href: ROUTE.MANGA_READ(manga, chapter.chapterNum, i + one),
+        text: `Page ${i + one}`,
+      }))}
+    >
+      Page {pageNum}
+    </NavDropdown>
+  </div>
+
   <div id="page-container" class="page-container">
     <img id="page-image" src={src} alt={title} />
 
@@ -252,6 +277,11 @@ const { nextLink, nextSrc } = getNextPageInfo(
 </script>
 
 <style lang="scss">
+  .nav-container {
+    display: flex;
+    gap: var(--l);
+  }
+
   .page-container {
     position: relative;
     display: flex;
