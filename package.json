@@ -1,15 +1,17 @@
 {
   "name": "no-manga",
-  "type": "module",
   "version": "0.0.1",
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "wrangler dev",
     "astro": "astro",
-    "lint": "eslint ./drizzle ./src",
-    "lint:fix": "npm run lint -- --fix",
+    "fmt": "oxfmt --check",
+    "fmt:fix": "oxfmt",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "generateWorkerTypes": "wrangler types",
     "checkWorkerTypes": "wrangler types --check",
     "generateMigrations": "drizzle-kit generate --dialect=sqlite --schema=drizzle/schema/index.ts",
@@ -22,14 +24,11 @@
     "slugify": "^1.6.9"
   },
   "devDependencies": {
-    "@eslint/js": "^9.26.0",
     "drizzle-kit": "^0.31.11",
-    "eslint": "^9.26.0",
-    "eslint-config-prettier": "^10.1.5",
-    "eslint-plugin-prettier": "^5.4.0",
-    "eslint-plugin-simple-import-sort": "^12.1.1",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2008",
     "sass": "^1.88.0",
-    "typescript-eslint": "^8.32.0",
     "wrangler": "^4.168.0"
   }
 }
