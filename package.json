@@ -15,7 +15,7 @@
     "generateWorkerTypes": "wrangler types",
     "checkWorkerTypes": "wrangler types --check",
     "generateMigrations": "drizzle-kit generate --dialect=sqlite --schema=drizzle/schema/index.ts",
-    "runMigrations": "node drizzle/scripts/runMigrations.js"
+    "runMigrations": "node drizzle/scripts/runMigrations.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
