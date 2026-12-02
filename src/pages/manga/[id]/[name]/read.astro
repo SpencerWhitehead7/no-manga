@@ -1,12 +1,12 @@
 ---
 import { env } from "cloudflare:workers";
-import { Repo } from "@/db/repo";
 
-import { ROUTE } from "src/consts";
-import NavDropdown from "src/comps/navDropdown.astro";
-import Layout from "src/layouts/Layout.astro";
-import { getNextPageInfo, getPrevPageInfo, getTitle } from "src/readPage";
-import { getItemAndAdjacents } from "src/utils";
+import NavDropdown from "@/comps/navDropdown.astro";
+import { ROUTE } from "@/consts";
+import { Repo } from "@/db/repo";
+import Layout from "@/layouts/Layout.astro";
+import { getNextPageInfo, getPrevPageInfo, getTitle } from "@/readPage";
+import { getItemAndAdjacents } from "@/utils";
 
 const { id } = Astro.params;
 const repo = new Repo(env.DB);
@@ -42,26 +42,14 @@ const title = getTitle(manga, chapterNum, pageNum);
 
 const src = ROUTE.MANGA_READ_SRC(manga, chapterNum, pageNum);
 
-const { prevLink, prevSrc } = getPrevPageInfo(
-  manga,
-  pageNum,
-  chapter,
-  prevChapter,
-);
+const { prevLink, prevSrc } = getPrevPageInfo(manga, pageNum, chapter, prevChapter);
 
-const { nextLink, nextSrc } = getNextPageInfo(
-  manga,
-  pageNum,
-  chapter,
-  nextChapter,
-);
+const { nextLink, nextSrc } = getNextPageInfo(manga, pageNum, chapter, nextChapter);
 ---
 
 <Layout title={title}>
   <div class="nav-container">
-    <h1>
-      {manga.name}
-    </h1>
+    <h1>{manga.name}</h1>
     <NavDropdown
       links={manga.chapters.map((c) => ({
         active: c.chapterNum === chapterNum,
@@ -86,16 +74,8 @@ const { nextLink, nextSrc } = getNextPageInfo(
     <img id="page-image" src={src} alt={title} />
 
     <div id="links-overlay" class="links-overlay">
-      <a
-        id="link-next"
-        href={nextLink}
-        class="link link--next"
-        data-astro-prefetch="none"></a>
-      <a
-        id="link-prev"
-        href={prevLink}
-        class="link link--prev"
-        data-astro-prefetch="none"></a>
+      <a id="link-next" href={nextLink} class="link link--next" data-astro-prefetch="none"></a>
+      <a id="link-prev" href={prevLink} class="link link--prev" data-astro-prefetch="none"></a>
     </div>
   </div>
 
@@ -108,10 +88,10 @@ const { nextLink, nextSrc } = getNextPageInfo(
 </Layout>
 
 <script>
-  import type { FullManga } from "@/db/types";
   import { navigate } from "astro:transitions/client";
 
-  import { ROUTE } from "src/consts";
+  import { ROUTE } from "@/consts";
+  import type { FullManga } from "@/db/types";
   import {
     getNextPageInfo,
     getNextPlaceInManga,
@@ -119,16 +99,13 @@ const { nextLink, nextSrc } = getNextPageInfo(
     getPrevPageInfo,
     getPrevPlaceInManga,
     getTitle,
-  } from "src/readPage";
-  import { getItemAndAdjacents } from "src/utils";
+  } from "@/readPage";
+  import { getItemAndAdjacents } from "@/utils";
 
-  const { manga: mangaRaw } =
-    document.getElementById("paginationInfo")?.dataset ?? {};
+  const { manga: mangaRaw } = document.getElementById("paginationInfo")?.dataset ?? {};
   const manga = JSON.parse(mangaRaw ?? "{}") as FullManga;
   const originalImg = document.querySelector("#page-container > img")!;
-  const imgAstroAttrs = [...originalImg.attributes].filter((a) =>
-    a.name.startsWith("data-astro-"),
-  );
+  const imgAstroAttrs = [...originalImg.attributes].filter((a) => a.name.startsWith("data-astro-"));
 
   const navigateNext = () => {
     document.getElementById("page-image")?.remove();
@@ -200,18 +177,8 @@ const { nextLink, nextSrc } = getNextPageInfo(
     document.getElementById("page-container")?.prepend(img);
 
     img.onload = () => {
-      const { nextSrc } = getNextPageInfo(
-        manga,
-        pageNum,
-        chapter!,
-        nextChapter,
-      );
-      const { prevSrc } = getPrevPageInfo(
-        manga,
-        pageNum,
-        chapter!,
-        prevChapter,
-      );
+      const { nextSrc } = getNextPageInfo(manga, pageNum, chapter!, nextChapter);
+      const { prevSrc } = getPrevPageInfo(manga, pageNum, chapter!, prevChapter);
 
       if (nextSrc) {
         const nextImg = new Image();

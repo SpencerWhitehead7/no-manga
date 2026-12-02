@@ -12,7 +12,6 @@ Manga reading sites are a website subgenre I've spent a lot of time on, and fran
 These inform the stories:
 
 - Discovery
-
   - Homepage
     - Latest updates
       - Within each page, chunked by day for the last 7 days: each page is prior 7 day stretch
@@ -26,7 +25,6 @@ These inform the stories:
     - Filterable by demo and genre?
 
 - Navigation
-
   - Transparent URLs
   - Get to any root route from sidebar
   - Navigate within series from sidebar (chapter to chapter)

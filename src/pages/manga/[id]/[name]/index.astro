@@ -1,9 +1,9 @@
 ---
 import { env } from "cloudflare:workers";
-import { Repo } from "@/db/repo";
 
-import { ROUTE } from "src/consts";
-import Layout from "src/layouts/Layout.astro";
+import { ROUTE } from "@/consts";
+import { Repo } from "@/db/repo";
+import Layout from "@/layouts/Layout.astro";
 
 const { id } = Astro.params;
 const repo = new Repo(env.DB);
@@ -17,7 +17,9 @@ if (!manga) {
 ---
 
 <Layout title={manga.name}>
-  <h1>Manga {id} - {manga.name}</h1>
+  <h1>
+    Manga {id} - {manga.name}
+  </h1>
   <p>{JSON.stringify(manga)}</p>
   <a href={ROUTE.MANGA_READ(manga)}>Read</a>
 </Layout>

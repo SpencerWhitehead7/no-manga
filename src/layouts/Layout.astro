@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import { ROUTE } from "src/consts";
+
+import { ROUTE } from "@/consts";
 
 interface Props {
   title?: string;
@@ -29,11 +30,31 @@ const fullTitle = title ? `no-manga - ${title}` : "no-manga";
       </label>
 
       <ul class="nav__box">
-        <li><a class="nav__item" href={ROUTE.HOME()}>Home</a></li>
-        <li><a class="nav__item" href={ROUTE.SEARCH()}>Search</a></li>
-        <li><a class="nav__item" href={ROUTE.MANGA_LIST()}>Manga</a></li>
-        <li><a class="nav__item" href={ROUTE.MANGAKA_LIST()}>Mangaka</a></li>
-        <li><a class="nav__item" href={ROUTE.MAGAZINE_LIST()}>Magazine</a></li>
+        <li>
+          <a class="nav__item" href={ROUTE.HOME()}>
+            Home
+          </a>
+        </li>
+        <li>
+          <a class="nav__item" href={ROUTE.SEARCH()}>
+            Search
+          </a>
+        </li>
+        <li>
+          <a class="nav__item" href={ROUTE.MANGA_LIST()}>
+            Manga
+          </a>
+        </li>
+        <li>
+          <a class="nav__item" href={ROUTE.MANGAKA_LIST()}>
+            Mangaka
+          </a>
+        </li>
+        <li>
+          <a class="nav__item" href={ROUTE.MAGAZINE_LIST()}>
+            Magazine
+          </a>
+        </li>
       </ul>
     </nav>
 

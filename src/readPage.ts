@@ -1,5 +1,4 @@
-import { ROUTE } from "src/consts";
-
+import { ROUTE } from "@/consts";
 import type { Manga } from "@/db/types";
 
 export const getTitle = (manga: Manga, chapterNum: number, pageNum: number) =>

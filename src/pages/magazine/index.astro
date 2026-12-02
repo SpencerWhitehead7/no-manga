@@ -1,9 +1,9 @@
 ---
 import { env } from "cloudflare:workers";
-import { Repo } from "@/db/repo";
 
-import { ROUTE } from "src/consts";
-import Layout from "src/layouts/Layout.astro";
+import { ROUTE } from "@/consts";
+import { Repo } from "@/db/repo";
+import Layout from "@/layouts/Layout.astro";
 
 const repo = new Repo(env.DB);
 
@@ -13,12 +13,10 @@ const magazineList = await repo.getAllMagazines();
 <Layout title="Magazine List">
   <h1>Magazine list</h1>
   <ul>
-    {
-      magazineList.map((magazine) => (
-        <li>
-          <a href={ROUTE.MAGAZINE(magazine)}>{JSON.stringify(magazine)}</a>
-        </li>
-      ))
-    }
+    {magazineList.map((magazine) => (
+      <li>
+        <a href={ROUTE.MAGAZINE(magazine)}>{JSON.stringify(magazine)}</a>
+      </li>
+    ))}
   </ul>
 </Layout>

@@ -76,10 +76,7 @@ export class Repo {
     return this.db
       .selectDistinct()
       .from(mangaMangakaJobSchema)
-      .innerJoin(
-        mangakaSchema,
-        eq(mangaMangakaJobSchema.mangakaId, mangakaSchema.id),
-      )
+      .innerJoin(mangakaSchema, eq(mangaMangakaJobSchema.mangakaId, mangakaSchema.id))
       .where(eq(mangaMangakaJobSchema.mangaId, id))
       .orderBy(mangakaSchema.name)
       .then((rows) =>
@@ -96,10 +93,7 @@ export class Repo {
     return this.db
       .selectDistinct()
       .from(magazineMangaSchema)
-      .innerJoin(
-        magazineSchema,
-        eq(magazineMangaSchema.magazineId, magazineSchema.id),
-      )
+      .innerJoin(magazineSchema, eq(magazineMangaSchema.magazineId, magazineSchema.id))
       .where(eq(magazineMangaSchema.mangaId, id))
       .orderBy(magazineSchema.name)
       .then((rows) => rows.map((row) => row.magazine).map(getNameSlug));
@@ -178,14 +172,8 @@ export class Repo {
       .selectDistinct()
       .from(mangaMangakaJobSchema)
       .innerJoin(mangaSchema, eq(mangaMangakaJobSchema.mangaId, mangaSchema.id))
-      .innerJoin(
-        magazineMangaSchema,
-        eq(mangaSchema.id, magazineMangaSchema.mangaId),
-      )
-      .innerJoin(
-        magazineSchema,
-        eq(magazineMangaSchema.magazineId, magazineSchema.id),
-      )
+      .innerJoin(magazineMangaSchema, eq(mangaSchema.id, magazineMangaSchema.mangaId))
+      .innerJoin(magazineSchema, eq(magazineMangaSchema.magazineId, magazineSchema.id))
       .where(eq(mangaMangakaJobSchema.mangakaId, id))
       .orderBy(magazineSchema.name)
       .then((rows) => rows.map((row) => row.magazine).map(getNameSlug));
@@ -240,14 +228,8 @@ export class Repo {
       .selectDistinct()
       .from(magazineMangaSchema)
       .innerJoin(mangaSchema, eq(magazineMangaSchema.mangaId, mangaSchema.id))
-      .innerJoin(
-        mangaMangakaJobSchema,
-        eq(mangaSchema.id, mangaMangakaJobSchema.mangaId),
-      )
-      .innerJoin(
-        mangakaSchema,
-        eq(mangaMangakaJobSchema.mangakaId, mangakaSchema.id),
-      )
+      .innerJoin(mangaMangakaJobSchema, eq(mangaSchema.id, mangaMangakaJobSchema.mangaId))
+      .innerJoin(mangakaSchema, eq(mangaMangakaJobSchema.mangakaId, mangakaSchema.id))
       .where(eq(magazineMangaSchema.magazineId, id))
       .orderBy(mangakaSchema.name)
       .then((rows) =>
@@ -261,10 +243,6 @@ export class Repo {
   }
 
   getAllChapters(): Promise<Chapter[]> {
-    return this.db
-      .select()
-      .from(chapterSchema)
-      .orderBy(chapterSchema.updatedAt)
-      .all();
+    return this.db.select().from(chapterSchema).orderBy(chapterSchema.updatedAt).all();
   }
 }

@@ -15,12 +15,7 @@ const filesPath = join(fileURLToPath(import.meta.url), "..", "..");
 const migrationFiles = [
   CLEAR_FILE_NAME,
   ...readdirSync(filesPath)
-    .filter(
-      (file) =>
-        file.endsWith(".sql") &&
-        file !== CLEAR_FILE_NAME &&
-        file !== SEED_FILE_NAME,
-    )
+    .filter((file) => file.endsWith(".sql") && file !== CLEAR_FILE_NAME && file !== SEED_FILE_NAME)
     .sort(),
   SEED_FILE_NAME,
 ].map((file) => join(filesPath, file));

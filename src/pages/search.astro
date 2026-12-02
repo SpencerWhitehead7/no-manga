@@ -4,9 +4,8 @@ import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 
 import { mangaSchema } from "@/db/schema";
-
-import Layout from "src/layouts/Layout.astro";
-import { getNameSlug } from "src/utils";
+import Layout from "@/layouts/Layout.astro";
+import { getNameSlug } from "@/utils";
 
 const db = drizzle(env.DB);
 
@@ -14,9 +13,7 @@ const searchResults = (
   await db
     .select()
     .from(mangaSchema)
-    .where(
-      sql`LOWER(${mangaSchema.name}) like ${"%" + "K".toLowerCase() + "%"}`,
-    )
+    .where(sql`LOWER(${mangaSchema.name}) like ${"%" + "K".toLowerCase() + "%"}`)
     .all()
 ).map(getNameSlug);
 
@@ -27,6 +24,8 @@ const ssrVal = Math.random();
   <h1>Search</h1>
   <h2>ssrVal: {ssrVal}</h2>
   <ul>
-    {searchResults.map((r) => <li>{JSON.stringify(r)}</li>)}
+    {searchResults.map((r) => (
+      <li>{JSON.stringify(r)}</li>
+    ))}
   </ul>
 </Layout>

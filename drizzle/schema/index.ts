@@ -33,18 +33,13 @@ export const magazine = sqliteTable(
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
     name: text("name").notNull(),
-    otherNames: text("other_names", { mode: "json" })
-      .notNull()
-      .$type<string[]>(),
+    otherNames: text("other_names", { mode: "json" }).notNull().$type<string[]>(),
     description: text("description").notNull(),
     demo: text("demo")
       .references(() => demo.name)
       .notNull(),
   },
-  (table) => [
-    index("idx_magazine_name").on(table.name),
-    index("idx_magazine_demo").on(table.demo),
-  ],
+  (table) => [index("idx_magazine_name").on(table.name), index("idx_magazine_demo").on(table.demo)],
 );
 export type Magazine = typeof magazine.$inferSelect;
 export type NewMagazine = typeof magazine.$inferInsert;
@@ -54,9 +49,7 @@ export const mangaka = sqliteTable(
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
     name: text("name").notNull(),
-    otherNames: text("other_names", { mode: "json" })
-      .notNull()
-      .$type<string[]>(),
+    otherNames: text("other_names", { mode: "json" }).notNull().$type<string[]>(),
     description: text("description").notNull(),
   },
   (table) => [index("idx_mangaka_name").on(table.name)],
@@ -69,9 +62,7 @@ export const manga = sqliteTable(
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
     name: text("name").notNull(),
-    otherNames: text("other_names", { mode: "json" })
-      .notNull()
-      .$type<string[]>(),
+    otherNames: text("other_names", { mode: "json" }).notNull().$type<string[]>(),
     description: text("description").notNull(),
     demo: text("demo")
       .references(() => demo.name)
@@ -79,10 +70,7 @@ export const manga = sqliteTable(
     startDate: integer("start_date", { mode: "timestamp" }).notNull(),
     endDate: integer("end_date", { mode: "timestamp" }),
   },
-  (table) => [
-    index("idx_manga_name").on(table.name),
-    index("idx_manga_demo").on(table.demo),
-  ],
+  (table) => [index("idx_manga_name").on(table.name), index("idx_manga_demo").on(table.demo)],
 );
 export type Manga = typeof manga.$inferSelect;
 export type NewManga = typeof manga.$inferInsert;
@@ -96,9 +84,7 @@ export const chapter = sqliteTable(
     chapterNum: real("chapter_num").notNull(),
     name: text("name"),
     pageCount: integer("page_count").notNull(),
-    updatedAt: integer("updated_at", { mode: "timestamp" }).default(
-      sql`CURRENT_TIMESTAMP`,
-    ),
+    updatedAt: integer("updated_at", { mode: "timestamp" }).default(sql`CURRENT_TIMESTAMP`),
   },
   (table) => [
     primaryKey({ columns: [table.mangaId, table.chapterNum] }),

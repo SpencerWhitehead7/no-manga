@@ -15,13 +15,11 @@ const { links } = Astro.props;
     <slot />
   </button>
   <div class="dropdown-content">
-    {
-      links.map((l) => (
-        <a href={l.href} class:list={["link", { "link--active": l.active }]}>
-          {l.text}
-        </a>
-      ))
-    }
+    {links.map((l) => (
+      <a href={l.href} class:list={["link", { "link--active": l.active }]}>
+        {l.text}
+      </a>
+    ))}
   </div>
 </div>
 

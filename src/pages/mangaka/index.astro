@@ -1,9 +1,9 @@
 ---
 import { env } from "cloudflare:workers";
-import { Repo } from "@/db/repo";
 
-import { ROUTE } from "src/consts";
-import Layout from "src/layouts/Layout.astro";
+import { ROUTE } from "@/consts";
+import { Repo } from "@/db/repo";
+import Layout from "@/layouts/Layout.astro";
 
 const repo = new Repo(env.DB);
 
@@ -13,12 +13,10 @@ const mangakaList = await repo.getAllMangakas();
 <Layout title="Mangaka List">
   <h1>Mangaka List</h1>
   <ul>
-    {
-      mangakaList.map((mangaka) => (
-        <li>
-          <a href={ROUTE.MANGAKA(mangaka)}>{JSON.stringify(mangaka)}</a>
-        </li>
-      ))
-    }
+    {mangakaList.map((mangaka) => (
+      <li>
+        <a href={ROUTE.MANGAKA(mangaka)}>{JSON.stringify(mangaka)}</a>
+      </li>
+    ))}
   </ul>
 </Layout>

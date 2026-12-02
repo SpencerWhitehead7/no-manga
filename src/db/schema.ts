@@ -1,12 +1,4 @@
-import type {
-  Chapter,
-  Demo,
-  Genre,
-  Job,
-  Magazine,
-  Manga,
-  Mangaka,
-} from "../../drizzle/schema";
+import type { Chapter, Demo, Genre, Job, Magazine, Manga, Mangaka } from "../../drizzle/schema";
 import {
   chapter,
   demo,

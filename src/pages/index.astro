@@ -1,8 +1,8 @@
 ---
 import { env } from "cloudflare:workers";
-import { Repo } from "@/db/repo";
 
-import Layout from "src/layouts/Layout.astro";
+import { Repo } from "@/db/repo";
+import Layout from "@/layouts/Layout.astro";
 
 const repo = new Repo(env.DB);
 
@@ -12,6 +12,8 @@ const chapterList = await repo.getAllChapters();
 <Layout>
   <h1>Homepage</h1>
   <ul>
-    {chapterList.map((chapter) => <li>{JSON.stringify(chapter)}</li>)}
+    {chapterList.map((chapter) => (
+      <li>{JSON.stringify(chapter)}</li>
+    ))}
   </ul>
 </Layout>
