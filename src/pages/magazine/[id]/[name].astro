@@ -1,10 +1,11 @@
 ---
+import { env } from "cloudflare:workers";
 import { Repo } from "@/db/repo";
 
 import Layout from "src/layouts/Layout.astro";
 
 const { id } = Astro.params;
-const repo = new Repo(Astro.locals.runtime.env.DB);
+const repo = new Repo(env.DB);
 
 const magazine = await repo.getFullMagazine(Number(id));
 if (!magazine) {

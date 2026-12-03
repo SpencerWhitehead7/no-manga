@@ -1,5 +1,5 @@
 name = "no-manga"
-main = "./dist/_worker.js/index.js"
+main = "@astrojs/cloudflare/entrypoints/server"
 compatibility_date = "2025-05-05"
 
 [assets]

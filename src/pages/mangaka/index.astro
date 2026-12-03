@@ -1,10 +1,11 @@
 ---
+import { env } from "cloudflare:workers";
 import { Repo } from "@/db/repo";
 
 import { ROUTE } from "src/consts";
 import Layout from "src/layouts/Layout.astro";
 
-const repo = new Repo(Astro.locals.runtime.env.DB);
+const repo = new Repo(env.DB);
 
 const mangakaList = await repo.getAllMangakas();
 ---

@@ -1,8 +1,9 @@
 ---
+import { env } from "cloudflare:workers";
 import { Repo } from "@/db/repo";
 
 const { id } = Astro.params;
-const repo = new Repo(Astro.locals.runtime.env.DB);
+const repo = new Repo(env.DB);
 
 const magazine = await repo.getMagazine(Number(id));
 if (!magazine) {

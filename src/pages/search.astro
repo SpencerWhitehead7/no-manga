@@ -1,4 +1,5 @@
 ---
+import { env } from "cloudflare:workers";
 import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 
@@ -7,7 +8,7 @@ import { mangaSchema } from "@/db/schema";
 import Layout from "src/layouts/Layout.astro";
 import { getNameSlug } from "src/utils";
 
-const db = drizzle(Astro.locals.runtime.env.DB);
+const db = drizzle(env.DB);
 
 const searchResults = (
   await db

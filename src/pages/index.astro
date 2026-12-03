@@ -1,9 +1,10 @@
 ---
+import { env } from "cloudflare:workers";
 import { Repo } from "@/db/repo";
 
 import Layout from "src/layouts/Layout.astro";
 
-const repo = new Repo(Astro.locals.runtime.env.DB);
+const repo = new Repo(env.DB);
 
 const chapterList = await repo.getAllChapters();
 ---

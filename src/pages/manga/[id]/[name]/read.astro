@@ -1,4 +1,5 @@
 ---
+import { env } from "cloudflare:workers";
 import { Repo } from "@/db/repo";
 
 import { ROUTE } from "src/consts";
@@ -8,7 +9,7 @@ import { getNextPageInfo, getPrevPageInfo, getTitle } from "src/readPage";
 import { getItemAndAdjacents } from "src/utils";
 
 const { id } = Astro.params;
-const repo = new Repo(Astro.locals.runtime.env.DB);
+const repo = new Repo(env.DB);
 
 const manga = await repo.getFullManga(Number(id));
 if (!manga) {
